@@ -1,0 +1,526 @@
+.pdf-hover-card {
+  --pdf-hover-font-size: 15px;
+  position: fixed;
+  z-index: 10000;
+  width: 420px;
+  max-width: calc(100vw - 24px);
+  max-height: calc(100vh - 32px);
+  overflow: auto;
+  background: var(--background-primary);
+  color: var(--text-normal);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 12px;
+  box-shadow: 0 8px 32px #0004;
+  padding: 14px 16px 16px;
+  font-size: var(--pdf-hover-font-size);
+  line-height: 1.65;
+  user-select: text;
+}
+.pdf-hover-card[hidden] { display: none !important; }
+.pdf-hover-card.is-pinned {
+  border-color: var(--interactive-accent);
+  box-shadow: 0 8px 32px #0004, 0 0 0 1px color-mix(in srgb, var(--interactive-accent) 35%, transparent);
+}
+.pdf-hover-card.is-locked {
+  border-style: solid;
+}
+.pdf-hover-card.is-dragging,
+.pdf-hover-card.is-resizing {
+  user-select: none;
+  cursor: grabbing;
+}
+.pdf-hover-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+  cursor: grab;
+}
+.pdf-hover-card.is-dragging .pdf-hover-header { cursor: grabbing; }
+.pdf-hover-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pdf-hover-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 2px;
+  cursor: default;
+}
+.pdf-hover-actions [hidden] { display: none !important; }
+.pdf-hover-card header button,
+.pdf-hover-actions button {
+  border: 0;
+  box-shadow: none;
+  padding: 2px 7px;
+  min-height: 24px;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  border-radius: 6px;
+  font-size: 12px;
+}
+.pdf-hover-actions button.pdf-hover-close { font-size: 18px; padding: 0 6px; }
+.pdf-hover-actions button:hover {
+  color: var(--text-normal);
+  background: var(--background-modifier-hover);
+}
+.pdf-hover-card.is-pinned .pdf-hover-pin,
+.pdf-hover-card.is-locked .pdf-hover-lock {
+  color: var(--interactive-accent);
+  background: color-mix(in srgb, var(--interactive-accent) 12%, transparent);
+}
+.pdf-hover-actions button.pdf-hover-external-btn.is-active,
+.pdf-hover-actions button.pdf-hover-top-btn.is-active {
+  color: var(--interactive-accent);
+  background: color-mix(in srgb, var(--interactive-accent) 14%, transparent);
+}
+.pdf-hover-popout-host {
+  position: relative;
+  min-height: 100%;
+  padding: 8px;
+  overflow: auto;
+  background: var(--background-primary);
+}
+.pdf-hover-popout-host .pdf-hover-card {
+  position: relative;
+  inset: auto;
+  left: auto !important;
+  top: auto !important;
+  box-sizing: border-box;
+  max-width: 100%;
+  max-height: none;
+  margin: 0 auto;
+  box-shadow: none;
+  border: none;
+}
+.pdf-hover-card.is-external .pdf-hover-header { cursor: default; flex-wrap: wrap; }
+.pdf-hover-card.is-external .pdf-hover-resize { display: none; }
+.pdf-hover-card.is-external .pdf-hover-result { max-height: none; }
+.pdf-hover-source {
+  font-size: calc(var(--pdf-hover-font-size) * 0.8);
+  line-height: 1.5;
+  max-height: 110px;
+  overflow: auto;
+  color: var(--text-muted);
+  white-space: pre-wrap;
+  border-bottom: 1px solid var(--background-modifier-border);
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+}
+.pdf-hover-source[hidden], .pdf-hover-foot[hidden] { display: none; }
+.pdf-hover-result {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 360px;
+  overflow: auto;
+}
+.pdf-hover-foot {
+  font-size: 11px;
+  color: var(--text-faint);
+  margin-top: 10px;
+  padding-right: 12px;
+}
+.pdf-hover-resize {
+  position: absolute;
+  top: 12px;
+  right: 0;
+  bottom: 12px;
+  width: 8px;
+  cursor: ew-resize;
+  border-radius: 0 12px 12px 0;
+}
+.pdf-hover-resize:hover,
+.pdf-hover-card.is-resizing .pdf-hover-resize {
+  background: color-mix(in srgb, var(--interactive-accent) 28%, transparent);
+}
+.pdf-hover-actions button.pdf-hover-mark-btn.is-active {
+  color: var(--pdf-hover-mark-color);
+  background: color-mix(in srgb, var(--pdf-hover-mark-color) 16%, transparent);
+}
+.pdf-hover-toolbar {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  flex-shrink: 0;
+}
+.pdf-hover-toolbar .pdf-hover-toolbar-button {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+  padding: 0 6px;
+  height: 25px;
+  white-space: nowrap;
+  font-size: var(--font-ui-smaller);
+  background: transparent;
+  color: var(--text-muted);
+  box-shadow: none;
+  border-radius: var(--radius-s);
+  cursor: pointer;
+}
+.pdf-hover-toolbar-button span:first-child { display: inline-flex; }
+.pdf-hover-toolbar-button svg { width: 14px; height: 14px; }
+.pdf-hover-toolbar .pdf-hover-toolbar-button:hover {
+  color: var(--text-normal);
+  background: var(--background-modifier-hover);
+}
+.pdf-hover-toolbar .pdf-hover-toolbar-button[aria-pressed='true'] {
+  color: var(--text-accent);
+  background: color-mix(in srgb, var(--interactive-accent) 14%, transparent);
+}
+.pdf-hover-toolbar-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  margin-inline-start: 3px;
+  padding-inline-start: 4px;
+  border-inline-start: 1px solid var(--background-modifier-border);
+}
+.pdf-hover-toolbar .pdf-hover-toolbar-group .pdf-hover-toolbar-button {
+  justify-content: center;
+  width: 24px;
+  padding: 0;
+}
+.pdf-hover-style-symbol {
+  align-items: center;
+  justify-content: center;
+  width: 15px;
+  height: 15px;
+  border-radius: 2px;
+  font: 700 13px/1 var(--font-interface);
+  text-decoration-skip-ink: none;
+}
+[data-mark-style='highlight'] .pdf-hover-style-symbol {
+  background: color-mix(in srgb, currentColor 25%, transparent);
+}
+[data-mark-style='underline'] .pdf-hover-style-symbol { text-decoration: underline; }
+[data-mark-style='squiggly'] .pdf-hover-style-symbol { text-decoration: wavy underline; }
+[data-mark-style='strikeout'] .pdf-hover-style-symbol { text-decoration: line-through; }
+.pdf-hover-toolbar-swatch {
+  box-sizing: border-box;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1px solid var(--background-modifier-border);
+  background: var(--swatch);
+}
+.pdf-hover-toolbar-button[aria-pressed='true'] .pdf-hover-toolbar-swatch,
+.pdf-hover-toolbar-button.is-extra-color .pdf-hover-toolbar-swatch {
+  outline: 1px solid var(--text-normal);
+  outline-offset: 2px;
+}
+.pdf-hover-toolbar-button[data-action='colors'] .pdf-hover-toolbar-swatch,
+.pdf-hover-toolbar-button.is-extra-color .pdf-hover-more-color-icon { display: none; }
+.pdf-hover-toolbar-button.is-extra-color .pdf-hover-toolbar-swatch { display: inline-block; }
+.pdf-hover-toolbar .pdf-hover-toolbar-group .pdf-hover-toolbar-button.is-extra-color { width: 32px; }
+.pdf-hover-toolbar-button.is-extra-color::after {
+  content: '';
+  width: 4px;
+  height: 4px;
+  margin-top: -3px;
+  border: solid currentColor;
+  border-width: 0 1px 1px 0;
+  transform: rotate(45deg);
+}
+.pdf-hover-toolbar-button:focus-visible {
+  outline: 2px solid var(--interactive-accent);
+  outline-offset: -2px;
+}
+.workspace-leaf-content[data-type='pdf'] { container-type: inline-size; }
+@container (max-width: 710px) {
+  .pdf-hover-toolbar-label { display: none; }
+}
+@container (max-width: 550px) {
+  .pdf-toolbar:not(.pdf-findbar):has(> .pdf-toolbar-right > .pdf-hover-toolbar) {
+    flex-wrap: wrap;
+    row-gap: 4px;
+  }
+  .pdf-toolbar-right:has(> .pdf-hover-toolbar) { flex: 1 0 100%; }
+}
+.pdf-hover-color-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-muted);
+  margin: 0;
+}
+.pdf-hover-style-btn {
+  border: 1px solid var(--background-modifier-border);
+  background: transparent;
+  color: var(--text-muted);
+  border-radius: 6px;
+  padding: 2px 10px;
+  min-height: 24px;
+  font-size: 12px;
+  cursor: pointer;
+  box-shadow: none;
+}
+.pdf-hover-style-btn:hover {
+  color: var(--text-normal);
+  background: var(--background-modifier-hover);
+}
+.pdf-hover-style-btn.is-active {
+  color: var(--interactive-accent);
+  border-color: var(--interactive-accent);
+  background: color-mix(in srgb, var(--interactive-accent) 12%, transparent);
+}
+.pdf-hover-mark-tools {
+  position: fixed;
+  z-index: 11000;
+  display: grid;
+  gap: 6px;
+  max-width: min(332px, calc(100vw - 12px));
+  padding: 8px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 9px;
+  background: var(--background-primary);
+  box-shadow: var(--shadow-s);
+}
+.pdf-hover-mark-tools-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.pdf-hover-mark-tools .pdf-hover-style-btn {
+  padding-inline: 7px;
+}
+.pdf-hover-mark-tools .pdf-hover-mark-note { white-space: nowrap; }
+.pdf-hover-mark-tools .pdf-hover-mark-trash {
+  display: inline-flex;
+  align-items: center;
+  margin-inline-start: auto;
+  color: var(--text-error);
+}
+.pdf-hover-mark-trash svg {
+  width: 15px;
+  height: 15px;
+}
+.pdf-hover-selection-tools {
+  position: fixed;
+  z-index: 11000;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  width: max-content;
+  max-width: min(300px, calc(100vw - 12px));
+  padding: 5px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 8px;
+  background: var(--background-primary);
+  box-shadow: var(--shadow-s);
+  user-select: none;
+}
+.pdf-hover-selection-tools .pdf-hover-style-btn {
+  margin: 0;
+  white-space: nowrap;
+}
+.pdf-hover-selection-split {
+  display: inline-flex;
+  align-items: stretch;
+}
+.pdf-hover-selection-split > .pdf-hover-style-btn:first-child {
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+}
+.pdf-hover-selection-split > .pdf-hover-selection-picker {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding-inline: 5px;
+  border-inline-start: 0;
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+}
+.pdf-hover-selection-picker span { display: inline-flex; }
+.pdf-hover-selection-picker svg { width: 12px; height: 12px; }
+.pdf-hover-selection-picker[aria-expanded='true'] { background: var(--background-modifier-hover); }
+.pdf-hover-selection-chip {
+  background: var(--pdf-hover-selection-color);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 50%;
+  width: 11px;
+  height: 11px;
+}
+.pdf-hover-selection-palette:not([hidden]) {
+  flex: 1 0 100%;
+  border-block-start: 1px solid var(--background-modifier-border);
+  padding-block-start: 4px;
+}
+.pdf-hover-selection-style-options {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding-inline: 3px;
+  border-inline: 1px solid var(--background-modifier-border);
+}
+.pdf-hover-selection-style-options .pdf-hover-style-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 23px;
+  min-height: 24px;
+  padding: 0;
+  border-color: transparent;
+}
+.pdf-hover-selection-style-options .pdf-hover-style-btn[aria-pressed='true'] { border-color: var(--interactive-accent); }
+.pdf-hover-selection-style-options .pdf-hover-style-symbol { display: inline-flex; }
+.pdf-hover-selection-tools .pdf-hover-selection-delete {
+  color: var(--text-error);
+}
+.pdf-hover-selection-tools .pdf-hover-style-btn[hidden] {
+  display: none;
+}
+.pdf-hover-refresh-cover {
+  position: fixed;
+  overflow: hidden;
+  z-index: 8500;
+  isolation: isolate;
+  pointer-events: none;
+  background: var(--background-secondary);
+}
+.pdf-hover-live-mark-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  z-index: 2;
+}
+.pdf-hover-refresh-cover * {
+  pointer-events: none !important;
+}
+.pdf-hover-refresh-cover > canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.pdf-hover-refresh-cover > .pdf-hover-perm-layer,
+.pdf-hover-refresh-cover > .pdf-hover-reverse-layer,
+.pdf-hover-refresh-cover > .pdf-hover-sticker-layer {
+  inset: auto;
+}
+.pdf-hover-relative-page { position: relative; }
+.pdf-hover-mark-layer,
+.pdf-hover-reverse-layer,
+.pdf-hover-perm-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 80;
+  /* %-based geometry scales with page zoom; avoid layout thrash */
+  contain: layout style;
+  will-change: auto;
+}
+.pdf-hover-perm-layer { z-index: 90; }
+.pdf-hover-reverse-layer {
+  z-index: 5000 !important;
+  pointer-events: none !important;
+}
+.pdf-hover-mark {
+  position: absolute;
+  border-radius: 2px;
+  pointer-events: none;
+}
+.pdf-hover-reverse-mark,
+.pdf-hover-perm-mark {
+  position: absolute;
+  border-radius: 2px;
+  pointer-events: none;
+  border: none;
+  box-shadow: none;
+}
+/* Fallback only; inline styles from JS choose exactly one mode. */
+.pdf-hover-reverse-mark.is-highlight,
+.pdf-hover-perm-mark.is-highlight {
+  background: color-mix(in srgb, var(--pdf-hover-mark-color, #f59e0b) 42%, transparent);
+  border-bottom: none;
+}
+.pdf-hover-reverse-mark.is-underline,
+.pdf-hover-perm-mark.is-underline {
+  background: transparent;
+  border-bottom: 3px solid var(--pdf-hover-mark-color, #f59e0b);
+}
+.pdf-hover-source-hit {
+  background: color-mix(in srgb, var(--pdf-hover-preview-color, #2dd4bf) 35%, transparent);
+  color: inherit;
+  border-radius: 2px;
+  padding: 0 1px;
+}
+.pdf-hover-card.has-reverse {
+  border-color: var(--pdf-hover-preview-color, #14b8a6);
+}
+
+.pdf-hover-palette { display: inline-flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 3px; }
+.pdf-hover-palette .pdf-hover-swatch {
+  display: inline-flex; align-items: center; justify-content: center;
+  flex: 0 0 22px; width: 22px; height: 22px; min-height: 22px; padding: 0;
+  border: 2px solid transparent; border-radius: 50%; background: var(--swatch);
+  box-shadow: inset 0 0 0 1px #00000018; cursor: pointer;
+}
+.pdf-hover-palette .pdf-hover-swatch:hover { transform: scale(1.12); }
+.pdf-hover-palette .pdf-hover-swatch.is-active,
+.pdf-hover-palette .pdf-hover-swatch[aria-pressed='true'] {
+  border-color: var(--background-primary); outline: 2px solid var(--swatch); outline-offset: 1px;
+}
+.pdf-hover-palette .pdf-hover-swatch.is-active::after { content: '✓'; color: #fff; font-size: 14px; font-weight: 800; text-shadow: 0 1px 2px #0006; }
+.pdf-hover-palette .pdf-hover-swatch:focus-visible { outline: 2px solid var(--text-normal); outline-offset: 3px; }
+.pdf-hover-card ::selection { background: color-mix(in srgb, var(--pdf-hover-mark-color) 45%, transparent); }
+::highlight(pdf-hover-source), ::highlight(pdf-hover-target) {
+  background-color: color-mix(in srgb, var(--pdf-hover-preview-color, #d5a63c) 42%, transparent);
+  color: inherit;
+}
+.pdf-hover-sticker-layer {
+  position: absolute; inset: 0; pointer-events: none; z-index: 95;
+}
+.pdf-hover-sticker-layer .pdf-hover-sticker {
+  position: absolute; display: flex; flex-direction: column; align-items: stretch;
+  width: clamp(96px, 22%, 180px); height: 64px; min-height: 0; box-sizing: border-box;
+  padding: 6px 10px; border: 0; border-left: 3px solid var(--sticker-color);
+  border-radius: 2px 8px 8px 2px;
+  background: color-mix(in srgb, var(--sticker-color) 18%, var(--background-primary));
+  color: var(--text-normal); box-shadow: 0 3px 10px #0002;
+  cursor: pointer; pointer-events: auto; text-align: left; line-height: 1.4;
+  transform: translateY(-100%);
+}
+.pdf-hover-sticker:hover { box-shadow: 0 5px 16px #0004; }
+.pdf-hover-sticker-label { font-size: 10px; color: var(--text-muted); margin-bottom: 2px; }
+.pdf-hover-sticker-label { cursor: grab; }
+.pdf-hover-sticker-layer .pdf-hover-sticker { touch-action: none; user-select: none; }
+.pdf-hover-sticker-layer .pdf-hover-sticker.is-positioned { transform: none; }
+.pdf-hover-sticker-layer .pdf-hover-sticker.is-dragging { cursor: grabbing; z-index: 2; box-shadow: 0 8px 24px #0005; }
+.pdf-hover-sticker.is-dragging .pdf-hover-sticker-label { cursor: grabbing; }
+.pdf-hover-sticker-layer[data-saving] .pdf-hover-sticker { cursor: progress; }
+.pdf-hover-preset-editor { margin: 0 0 20px; display: grid; gap: 10px; }
+.pdf-hover-preset-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.pdf-hover-preset-row input[type='text'] { width: 100px; min-width: 72px; }
+.pdf-hover-preset-row input[type='color'] { flex: 0 0 25px; width: 25px; height: 25px; padding: 1px; cursor: pointer; }
+.pdf-hover-preset-slot { color: var(--text-muted); min-width: 94px; font-size: var(--font-ui-small); }
+.pdf-hover-color-modal { max-width: min(620px, calc(100vw - 24px)); }
+.pdf-hover-color-modal .modal-content > p { color: var(--text-muted); margin: 10px 0 14px; }
+.pdf-hover-color-modal .pdf-hover-preset-editor { margin-bottom: 0; }
+.pdf-hover-preset-row input[aria-invalid='true'] { border-color: var(--text-error, #d44); }
+.pdf-hover-preset-error { color: var(--text-error, #d44); font-size: 12px; }
+.pdf-hover-preset-error:empty { display: none; }
+.pdf-hover-preset-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.pdf-hover-sticker-excerpt { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; white-space: normal; font-size: 12px; }
+.modal-container:has(.pdf-hover-note-editor) { z-index: 11500; }
+.pdf-hover-note-editor { line-height: 1.7; }
+.pdf-hover-note-translation { margin: 0 0 16px; border-left: 3px solid var(--sticker-color); padding: 10px 14px; background: color-mix(in srgb, var(--sticker-color) 12%, var(--background-primary)); white-space: pre-wrap; max-height: 32vh; overflow: auto; }
+.pdf-hover-note-editor details { margin-bottom: 16px; color: var(--text-muted); }
+.pdf-hover-note-editor details p { white-space: pre-wrap; max-height: 24vh; overflow: auto; }
+.pdf-hover-note-editor textarea { display: block; width: 100%; resize: vertical; min-height: 120px; margin-top: 6px; }
+.pdf-hover-note-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; margin-top: 18px; }
+.pdf-hover-note-actions .mod-warning { margin-right: auto; }

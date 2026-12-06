@@ -1,0 +1,9 @@
+{
+  "name": "pdf-hover-translator",
+  "version": "1.11.10",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build.cjs",
+    "test": "node --test tests/release-smoke.test.cjs"
+  }
+}

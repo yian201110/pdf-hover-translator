@@ -1,0 +1,10 @@
+{
+  "id": "pdf-hover-translator",
+  "name": "PDF Hover Translator",
+  "version": "1.11.10",
+  "minAppVersion": "1.11.4",
+  "description": "Translate PDF paragraphs on hover, view the source and translation side by side, and annotate PDFs.",
+  "author": "yian201110",
+  "isDesktopOnly": true,
+  "authorUrl": "https://github.com/yian201110"
+}
